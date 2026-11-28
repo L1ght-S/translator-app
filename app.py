@@ -4,7 +4,7 @@ import json
 import os
 
 # 1. Connect AI API (Keep the quotes around your key)
-client = genai.Client(api_key="PASTE_YOUR_API_KEY_HERE")
+client = genai.Client(api_key=st.secrets["Gemini_api_key"])
 
 st.title("Highlighter & Universal Translator")
 
