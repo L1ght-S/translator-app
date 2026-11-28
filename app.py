@@ -3,8 +3,8 @@ from google import genai
 import json
 import os
 
-# 1. Connect AI API (Keep the quotes around your key)
-client = genai.Client(api_key=st.secrets["Gemini_api_key"])
+# 1. Connect AI API securely via Streamlit Secrets
+client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
 
 st.title("Highlighter & Universal Translator")
 
@@ -22,7 +22,7 @@ with st.expander("➕ Add a New Rule to Database"):
         wrong_word = st.text_input("AI mistake / source term:")
     with col2:
         right_word = st.text_input("Correct replacement:")
-        
+
     if st.button("Save Rule"):
         if wrong_word and right_word:
             rules[wrong_word] = right_word
@@ -39,7 +39,7 @@ def translate_and_fix(x, y):
     Translate the following text into {y}.
     Strictly follow these terminology rules if applicable: {rules}
     Return ONLY the translated text without extra comments.
-    
+
     Text: {x}
     """
     response = client.models.generate_content(
@@ -47,13 +47,13 @@ def translate_and_fix(x, y):
         contents=prompt
     )
     result = response.text
-    
+
     fixed_count = 0
     for wrong, right in rules.items():
         if wrong in result:
             result = result.replace(wrong, right)
             fixed_count = fixed_count + 1
-            
+
     return result, fixed_count
 
 if st.button("Translate & Fix", type="primary"):
